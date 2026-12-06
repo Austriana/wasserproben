@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probenahmeprotokoll – Wasser</title>
+<style>
+@page{size:A4 portrait;margin:8mm 10mm}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{margin:0;padding:15px;background:#e9ecef;color:#111;font-size:8.5pt}
+.page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:8mm 10mm;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.ttl{font-size:12pt;font-weight:bold;margin-top:14px}
+.logo{display:flex;align-items:center;gap:6px}
+.tri{width:0;height:0;border-top:26px solid #2b4c65;border-right:26px solid transparent;margin:-12px -9px 0 0;opacity:.85}
+.ltxt{font-size:20pt;font-weight:bold;color:#3b4b54;letter-spacing:-1px}
+.ltxt span{color:#7ab51d;font-style:italic}
+.lsub{font-size:7pt;color:#555;line-height:1.15;border-left:1px solid #ccc;padding-left:5px}
+.lsub strong{color:#7ab51d}
+h2{font-size:9pt;margin:6px 0 3px}
+table{width:100%;border-collapse:separate;border-spacing:0;margin-bottom:5px}
+th,td{border-right:0.5pt solid #444;border-bottom:0.5pt solid #444;padding:1.5px 4px;vertical-align:middle}
+tr:first-child th,.info tr:first-child td{border-top:0.5pt solid #444}
+th:first-child,td:first-child{border-left:0.5pt solid #444}
+th{background:#dbe5f1;text-align:left;font-size:7pt;line-height:1.15}
+input,textarea{border:none;background:transparent;font-size:7.5pt;color:#000;padding:1px;outline:none;font-family:inherit;resize:none}
+input:focus,textarea:focus{background:#f0f7ff}
+.info input,.info textarea{width:100%}
+.info td:first-child{width:42%;background:#eef3f9;font-size:7.5pt}
+.c{text-align:center}
+.st{table-layout:auto;width:100%}
+.st th,.st td{white-space:nowrap;width:1%}
+.st th{cursor:pointer;user-select:none}
+.st th:hover{background:#c6d6ea}
+.sort-ind{font-size:6pt;color:#2b4c65;margin-left:2px}
+.st input{width:auto;min-width:1.2em}
+.st td:nth-child(6),.st th:nth-child(6){white-space:normal;width:auto;position:relative}
+.st td:last-child input{width:calc(100% - 15px)}
+.st td{height:17px;padding:1px 4px}
+.note{font-size:5.2pt;color:#333;line-height:1.1;margin-top:1px;white-space:normal;max-width:185px}
+.del-x{position:absolute;right:3px;top:50%;transform:translateY(-50%);color:#999;cursor:pointer;font-size:11px;line-height:1;opacity:0;user-select:none}
+.st tr:hover .del-x,.st tr:focus-within .del-x{opacity:1}
+.del-x:hover{color:#c00}
+.add-row{display:inline-block;font-size:7.5pt;color:#2b4c65;cursor:pointer;padding:2px 4px;user-select:none}
+.add-row:hover{text-decoration:underline;color:#7ab51d}
+.np{text-align:center;margin-bottom:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.btn{background:#2b579a;color:#fff;border:none;padding:9px 14px;font-size:12.5px;border-radius:5px;cursor:pointer;font-weight:bold}
+.btn-save{background:#2e7d32}
+.btn-json{background:#d97706}
+.btn-load{background:#0284c7}
+.btn-rst{background:#6c757d}
+#chips{display:none;position:absolute;background:#2b4c65;padding:6px 8px;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.3);gap:4px;flex-wrap:wrap;max-width:min(190mm, calc(100vw - 20px));z-index:99}
+#chips button{background:#fff;color:#111;border:none;padding:4px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-weight:bold}
+#chips button:hover{background:#7ab51d;color:#fff}
+#chips button.close-btn{background:#d9534f;color:#fff;margin-left:4px}
+#chips button.close-btn:hover{background:#c9302c}
+@media screen and (max-width:500px){
+body{padding:6px}
+.page{width:100%;min-height:auto;padding:8px}
+.hdr{flex-direction:column;gap:6px}
+.ttl{font-size:11pt;margin-top:0}
+.np{gap:6px}
+.btn{padding:7px 10px;font-size:11px}
+.info td:first-child{width:46%}
+.st thead{display:none}
+.st,.st tbody{display:block;width:100%}
+.st tbody tr{display:flex;flex-wrap:wrap;border:1px solid #444;margin-bottom:6px;background:#fff}
+.st tbody td{border:none;border-bottom:1px solid #ddd;border-right:1px solid #ddd;height:auto;padding:4px;width:auto !important;white-space:normal}
+.st tbody td:nth-child(1){width:13% !important;background:#eef3f9}
+.st tbody td:nth-child(2){width:87% !important;border-right:none;font-weight:bold}
+.st tbody td:nth-child(2) input{width:100% !important}
+.st tbody td:nth-child(3){width:52% !important}
+.st tbody td:nth-child(3) input{width:100% !important}
+.st tbody td:nth-child(4){width:20% !important}
+.st tbody td:nth-child(4) input{width:100% !important}
+.st tbody td:nth-child(5){width:28% !important;border-right:none}
+.st tbody td:nth-child(5) input{width:100% !important}
+.st tbody td:nth-child(6){width:100% !important;border-bottom:none;border-right:none;background:#fafcfe;padding-right:22px}
+.st tbody td:nth-child(6) input{width:100% !important}
+.st input{font-size:9pt}
+.note{max-width:100%;font-size:6.5pt}
+.del-x{opacity:1;font-size:14px;right:6px}
+}
+@media print {
+body { background: #fff; padding: 0; }
+.page { width: 100%; min-height: auto; margin: 0; padding: 1px; box-shadow: none; }
+.np, #chips, .del-x, .add-row, .sort-ind { display: none !important; }
+.st td:last-child input { width: 100%; }
+input::placeholder { color: transparent; }
+th, .info td:first-child, .tri { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+tr { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="np">
+<button class="btn" onclick="window.print()">PDF speichern</button>
+<button class="btn btn-save" onclick="saveForm()">HTML speichern</button>
+<button class="btn btn-json" onclick="exportJSON()">JSON exportieren</button>
+<button class="btn btn-load" onclick="document.getElementById('jsonFile').click()">JSON laden</button>
+<button class="btn btn-rst" onclick="if(confirm('Alle selbst eingetragenen Werte löschen?')){localStorage.removeItem('qs_protokoll_v2');location.reload()}">Zurücksetzen</button>
+<input type="file" id="jsonFile" accept=".json,application/json" style="display:none" onchange="importJSON(event)">
+</div>
+<div class="page">
+<div class="hdr">
+<div class="ttl">PROBENAHMEPROTOKOLL – WASSER</div>
+<div class="logo"><div class="tri"></div><div class="ltxt">Into<span>QS</span></div><div class="lsub">Qualität.<br><strong>Sicherheit.</strong><br>Vertrauen.</div></div>
+</div>
+<h2>1. Allgemeine Angaben</h2>
+<table class="info">
+<tr><td>Auftraggeber</td><td><input class="fn-ag" value=""></td></tr>
+<tr><td>Datum</td><td><input class="fn-dt" value=""></td></tr>
+<tr><td>Probenehmer</td><td><input class="fn-pn" value=""></td></tr>
+</table>
+<h2>2. Probenahmestelle</h2>
+<table class="info">
+<tr><td>Adresse / Standort</td><td><textarea class="fn-ad" rows="2"></textarea></td></tr>
+<tr><td>Betrieb mit Eigenproduktion oder ohne Eigenproduktion</td><td><input class="fn-ep" value=""></td></tr>
+<tr><td>Ansprechpartner vor Ort</td><td><input class="fn-ap" value=""></td></tr>
+<tr><td>Startzeit</td><td><input class="fn-st" value=""></td></tr>
+<tr><td>Endzeit</td><td><input class="fn-et" value=""></td></tr>
+</table>
+<h2>3. Probenahme &; Beschreibung Probenahme-Stellen</h2>
+<table class="st">
+<thead>
+<tr>
+<th class="c" onclick="sortTable(0, true)" title="Nach Nummer sortieren">Nr.<span class="sort-ind"></span></th>
+<th onclick="sortTable(1, false)" title="Nach Probenahmestelle sortieren">Probenahme - Stelle<span class="sort-ind"></span></th>
+<th onclick="sortTable(2, false)" title="Nach Umfang sortieren">Umfang<span class="sort-ind"></span></th>
+<th class="c" onclick="sortTable(3, false)" title="Nach Zweck sortieren">Zweck<span class="sort-ind"></span></th>
+<th class="c" onclick="sortTable(4, true)" title="Nach Temperatur sortieren">Temp.<span class="sort-ind"></span></th>
+<th onclick="sortTable(5, false)" title="Nach Beschreibung sortieren">Beschreibung der Probenahmestellen (Armatur, Becken, Kalt-/Warm-/Mischwasser)<span class="sort-ind"></span></th>
+</tr>
+</thead>
+<tbody id="tbody">
+<tr><td class="c"><input class="c" value="1"></td><td><input value="Hausanschluss Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="2"></td><td><input value="Hausanschluss Kaltwasser"></td><td><input value="LEGIONELLEN"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="3"></td><td><input value="Metzgergrill Spüle Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="4"></td><td><input value="Metzgergrill Spüle Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="5"></td><td><input value="Metzgergrill Spüle Warmwasser"></td><td><input value="LEGIONELLEN"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="6"></td><td><input value="Metzgergrill Spüle Kaltwasser"></td><td><input value="LEGIONELLEN"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="7"></td><td><input value="Aufenthaltsraum Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="8"></td><td><input value="Aufenthaltsraum Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="9"></td><td><input value="Thekenbereich Mischwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="10"></td><td><input value="Kutterraum Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="11"></td><td><input value="Kutterraum Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="12"></td><td><input value="Kistenwäsche Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="13"></td><td><input value="Kistenwäschen Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="14"></td><td><input value="Wareneingang Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="15"></td><td><input value="Wareneingang Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="16"></td><td><input value="Zerlegung Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="17"></td><td><input value="Ladenvorbereitung Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="18"></td><td><input value="Ladenvorbereitung Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="19"></td><td><input value="Wurstküche Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="20"></td><td><input value="Wurstküche Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="21"></td><td><input value="Herren Umkleide Kaltwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="22"></td><td><input value="Herren Umkleide Warmwasser"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="23"></td><td><input value="Kuttereis" style="font-weight:bold"><div class="note">Anmerkung: während der Vorlaufzeit und während der Probenahme sicherstellen, dass niemand aus der Maschinen Kuttereis entnimmt bzw. das frische gefallende Kuttereis kontaminiert wird !!!!! Vorlaufzeit : 30 min – nur frisch gefallenes Eis zapfen</div></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="C"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="24"></td><td><input value="Kuttereis" style="font-weight:bold"><div class="note">Anmerkung: während der Vorlaufzeit und während der Probenahme sicherstellen, dass niemand aus der Maschinen Kuttereis entnimmt bzw. das frische gefallende Kuttereis kontaminiert wird !!!!! Vorlaufzeit : 30 min – nur frisch gefallenes Eis zapfen</div></td><td><input value="Listerien, Ps. aeruginosa"></td><td><input class="c" value="C"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="25"></td><td><input value="Wurstdusche"></td><td><input value="Mibi n. TVO"></td><td><input class="c" value="C"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="26"></td><td><input value="Wurstdusche"></td><td><input value="Listeria ssp"></td><td><input class="c" value="C"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="27"></td><td><input value="Wurstdusche"></td><td><input value="List. mono"></td><td><input class="c" value="C"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="28"></td><td><input value="Kutterraum Kaltwasser"></td><td><input value="LEGIONELLEN"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="29"></td><td><input value="Kutterraum Warmwasser"></td><td><input value="LEGIONELLEN"></td><td><input class="c" value="A"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+<tr><td class="c"><input class="c" value="30"></td><td><input placeholder="Probenahmestelle..."></td><td><input placeholder="Umfang..."></td><td><input class="c" placeholder="Zweck"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></tr>
+</tbody>
+</table>
+<span class="add-row" onclick="addRow()">+ Zeile hinzufügen</span>
+</div>
+<div id="chips"></div>
+<script>
+let sortCol = -1;
+let sortAsc = true;
+function resizeInputs() {
+document.querySelectorAll('.st tbody tr').forEach(tr => {
+Array.from(tr.cells).forEach((td, idx) => {
+if (idx === 5) return;
+const inp = td.querySelector('input');
+if (inp) inp.size = Math.max(inp.value.length + 1, 2);
+});
+});
+}
+function syncAttributes() {
+document.querySelectorAll('input, textarea').forEach(el => {
+if (el.tagName === 'TEXTAREA') el.textContent = el.value;
+else el.setAttribute('value', el.value);
+});
+}
+function saveState() {
+resizeInputs();
+syncAttributes();
+localStorage.setItem('qs_protokoll_v2', document.querySelector('.page').innerHTML);
+}
+function getFileName() {
+return ['.fn-ag', '.fn-ad', '.fn-dt']
+.map(sel => {
+const el = document.querySelector(sel);
+return el ? el.value.trim() : '';
+})
+.filter(Boolean)
+.join('_') || 'Probenahmeprotokoll';
+}
+function exportJSON() {
+const proben = {};
+document.querySelectorAll('#tbody tr').forEach(tr => {
+const inputs = tr.querySelectorAll('input');
+const nr = parseInt(inputs.value, 10);
+if (!isNaN(nr)) {
+const noteEl = tr.querySelector('.note');
+proben[nr] = {
+stelle: inputs.value,
+umfang: inputs.value,
+zweck: inputs.value,
+temp: inputs.value,
+beschreibung: inputs.value,
+...(noteEl ? { note: noteEl.textContent } : {})
+};
+}
+});
+const payload = {
+allgemein: {
+auftraggeber: document.querySelector('.fn-ag')?.value || '',
+datum: document.querySelector('.fn-dt')?.value || '',
+probenehmer: document.querySelector('.fn-pn')?.value || '',
+adresse: document.querySelector('.fn-ad')?.value || '',
+eigenproduktion: document.querySelector('.fn-ep')?.value || '',
+ansprechpartner: document.querySelector('.fn-ap')?.value || '',
+startzeit: document.querySelector('.fn-st')?.value || '',
+endzeit: document.querySelector('.fn-et')?.value || ''
+},
+proben
+};
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = getFileName() + '.json';
+a.click();
+}
+function importJSON(event) {
+const file = event.target.files;
+if (!file) return;
+const reader = new FileReader();
+reader.onload = e => {
+try {
+const data = JSON.parse(e.target.result);
+if (data.allgemein) {
+const a = data.allgemein;
+if (document.querySelector('.fn-ag')) document.querySelector('.fn-ag').value = a.auftraggeber || '';
+if (document.querySelector('.fn-dt')) document.querySelector('.fn-dt').value = a.datum || '';
+if (document.querySelector('.fn-pn')) document.querySelector('.fn-pn').value = a.probenehmer || '';
+if (document.querySelector('.fn-ad')) document.querySelector('.fn-ad').value = a.adresse || '';
+if (document.querySelector('.fn-ep')) document.querySelector('.fn-ep').value = a.eigenproduktion || '';
+if (document.querySelector('.fn-ap')) document.querySelector('.fn-ap').value = a.ansprechpartner || '';
+if (document.querySelector('.fn-st')) document.querySelector('.fn-st').value = a.startzeit || '';
+if (document.querySelector('.fn-et')) document.querySelector('.fn-et').value = a.endzeit || '';
+}
+if (data.proben) {
+const tb = document.getElementById('tbody');
+tb.innerHTML = '';
+Object.keys(data.proben)
+.map(Number)
+.sort((a, b) => a - b)
+.forEach(nr => {
+const p = data.proben[nr];
+const tr = document.createElement('tr');
+const noteHtml = p.note ? '<div class="note">' + p.note + '</div>' : '';
+const boldStyle = p.note ? ' style="font-weight:bold"' : '';
+tr.innerHTML =
+'<td class="c"><input class="c" value="' + nr + '"></td>' +
+'<td><input value="' + (p.stelle || '').replace(/"/g, '";') + '"' + boldStyle + ' placeholder="Probenahmestelle...">' + noteHtml + '</td>' +
+'<td><input value="' + (p.umfang || '').replace(/"/g, '";') + '" placeholder="Umfang..."></td>' +
+'<td><input class="c" value="' + (p.zweck || '').replace(/"/g, '";') + '" placeholder="Zweck"></td>' +
+'<td><input class="c" value="' + (p.temp || '').replace(/"/g, '";') + '" placeholder="Temp."></td>' +
+'<td><input class="desc" value="' + (p.beschreibung || '').replace(/"/g, '";') + '" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>';
+tb.appendChild(tr);
+});
+}
+saveState();
+} catch (err) {
+alert('Fehler beim Laden der JSON-Datei: ' + err.message);
+}
+event.target.value = '';
+};
+reader.readAsText(file);
+}
+function sortTable(colIdx, isNum) {
+const tb = document.getElementById('tbody');
+const rows = Array.from(tb.rows);
+if (sortCol === colIdx) {
+sortAsc = !sortAsc;
+} else {
+sortCol = colIdx;
+sortAsc = true;
+}
+document.querySelectorAll('.st th .sort-ind').forEach((span, idx) => {
+span.textContent = idx === colIdx ? (sortAsc ? '▲' : '▼') : '';
+});
+rows.sort((a, b) => {
+const inpA = a.cells[colIdx].querySelector('input');
+const inpB = b.cells[colIdx].querySelector('input');
+const valA = inpA ? inpA.value.trim() : '';
+const valB = inpB ? inpB.value.trim() : '';
+if (!valA && !valB) return 0;
+if (!valA) return 1;
+if (!valB) return -1;
+if (isNum) {
+const numA = parseFloat(valA.replace(',', '.'));
+const numB = parseFloat(valB.replace(',', '.'));
+if (!isNaN(numA) && !isNaN(numB)) {
+return sortAsc ? numA - numB : numB - numA;
+}
+}
+return sortAsc
+? valA.localeCompare(valB, 'de', {numeric: true})
+: valB.localeCompare(valA, 'de', {numeric: true});
+});
+rows.forEach(tr => tb.appendChild(tr));
+saveState();
+}
+function addRow() {
+const tb = document.getElementById('tbody');
+const nums = Array.from(tb.querySelectorAll('tr td:first-child input')).map(i => parseInt(i.value, 10) || 0);
+const nextNum = nums.length ? Math.max(...nums) + 1 : 1;
+const tr = document.createElement('tr');
+tr.innerHTML = '<td class="c"><input class="c" value="' + nextNum + '"></td><td><input placeholder="Probenahmestelle..."></td><td><input placeholder="Umfang..."></td><td><input class="c" placeholder="Zweck"></td><td><input class="c" placeholder="Temp."></td><td><input class="desc" placeholder="Beschreibung..."><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>';
+tb.appendChild(tr);
+saveState();
+}
+function delRow(btn) {
+btn.closest('tr').remove();
+saveState();
+}
+const savedHtml = localStorage.getItem('qs_protokoll_v2');
+if (savedHtml) {
+document.querySelector('.page').innerHTML = savedHtml;
+}
+resizeInputs();
+document.querySelector('.page').addEventListener('input', saveState);
+const chips = document.getElementById('chips');
+const chipSets = {
+1: { sep: ' ', items: ['Hausanschluss', 'Metzgergrill Spüle', 'Aufenthaltsraum', 'Thekenbereich', 'Kutterraum', 'Kistenwäsche', 'Wareneingang', 'Zerlegung', 'Ladenvorbereitung', 'Wurstküche', 'Herren Umkleide', 'Kuttereis', 'Wurstdusche', 'Kaltwasser', 'Warmwasser', 'Mischwasser'] },
+2: { sep: ', ', items: ['Mibi n. TVO', 'LEGIONELLEN', 'Listerien, Ps. aeruginosa', 'Listeria ssp', 'List. mono'] },
+3: { sep: 'replace', items: ['A', 'B', 'C'] },
+5: { sep: ', ', items: ['Einhandarmatur', 'Mischarmatur', 'Handwaschbecken', 'Kaltwasser', 'Warmwasser', 'Mischwasser', 'Spülbecken', 'HWB', 'Kontaktlos', 'Rohwasser', 'Kuttereis', 'Wurstdusche'] }
+};
+let activeInput = null;
+function closeChips() {
+if (activeInput) activeInput.blur();
+activeInput = null;
+chips.style.display = 'none';
+}
+function positionChips(td) {
+const tr = td.closest('tr');
+const page = document.querySelector('.page');
+const trRect = tr.getBoundingClientRect();
+const pageRect = page.getBoundingClientRect();
+chips.style.top = (trRect.bottom + window.scrollY + 3) + 'px';
+chips.style.left = Math.max(10, pageRect.left + window.scrollX + 10) + 'px';
+chips.style.transform = 'none';
+}
+function renderChips(td) {
+const colIdx = td.cellIndex;
+const cfg = chipSets[colIdx];
+if (!cfg) {
+chips.style.display = 'none';
+return;
+}
+chips.innerHTML = '';
+cfg.items.forEach(txt => {
+const b = document.createElement('button');
+b.type = 'button';
+b.textContent = txt;
+b.onmousedown = e => {
+e.preventDefault();
+if (!activeInput) return;
+if (cfg.sep === 'replace') {
+activeInput.value = txt;
+} else if (cfg.sep === ', ') {
+activeInput.value = activeInput.value ? activeInput.value.replace(/,\s*$/, '') + ', ' + txt : txt;
+} else {
+activeInput.value = activeInput.value ? activeInput.value.trim() + ' ' + txt : txt;
+}
+saveState();
+positionChips(td);
+};
+chips.appendChild(b);
+});
+const closeBtn = document.createElement('button');
+closeBtn.type = 'button';
+closeBtn.className = 'close-btn';
+closeBtn.textContent = '✕ Schließen';
+closeBtn.onmousedown = e => {
+e.preventDefault();
+closeChips();
+};
+chips.appendChild(closeBtn);
+chips.style.display = 'flex';
+positionChips(td);
+}
+document.addEventListener('focusin', e => {
+const td = e.target.closest('#tbody td');
+if (td && e.target.tagName === 'INPUT' && chipSets[td.cellIndex]) {
+activeInput = e.target;
+renderChips(td);
+} else {
+activeInput = null;
+chips.style.display = 'none';
+}
+});
+document.addEventListener('keydown', e => {
+if (e.key === 'Escape') closeChips();
+});
+function saveForm() {
+syncAttributes();
+const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type: 'text/html;charset=utf-8'});
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = getFileName() + '.html';
+a.click();
+}
+</script>
+</body>
+</html>
