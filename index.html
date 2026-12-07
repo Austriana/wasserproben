@@ -75,7 +75,7 @@ body{
     color:#7ab51d
 }
 td{
-    min-width: fit-content;
+    /* min-width: fit-content; */
 
 }
 h2{
@@ -91,7 +91,7 @@ table{
 th,td{
     border-right:0.5pt solid #444;
     border-bottom:0.5pt solid #444;
-    padding:1.5px 4px;
+    padding: 1px;
     vertical-align:middle
 }
 tr:first-child th,.info tr:first-child td{
@@ -152,19 +152,41 @@ input{
     color:#2b4c65;
     margin-left:2px
 }
-.st textarea{
-    width:100%;
-    min-width:1.2em
-}
-.st td:nth-child(8), .st th:nth-child(8) {
-  white-space: normal;
-  width: auto;
-  position: relative;
+.st textarea {
+    field-sizing: content; /* Passt Höhe & Breite an den Inhalt an */
+    width: fit-content;    /* Macht das Feld exakt so breit wie das Wort */
+    white-space: nowrap;   /* Kein Zeilenumbruch */
+    overflow: hidden;      /* Kein Scrollen */
 }
 .st td:nth-child(9), .st th:nth-child(9) {
   white-space: normal;
+  width: 30%;
+  position: relative;
+}
+.st td:nth-child(10), .st th:nth-child(10) {
+  white-space: normal;
   width: auto;
   position: relative;
+}
+.st td:nth-child(1) textarea,
+.st td:nth-child(2) textarea,
+.st td:nth-child(3) textarea,
+.st td:nth-child(4) textarea,
+.st td:nth-child(5) textarea,
+.st td:nth-child(6) textarea,
+.st td:nth-child(7) textarea,
+.st td:nth-child(8) textarea,
+.st td:nth-child(9) textarea,
+.st td:nth-child(10) textarea {
+    white-space: normal;
+    field-sizing: content;
+    max-height: 6em; /* Begrenzt die Höhe auf genau 3 Zeilen */
+    min-height: 2em;
+    width: 100%;
+}
+.st td:nth-child(9) textarea,
+.st td:nth-child(10) textarea {
+    max-height: 6em; /* Begrenzt die Höhe auf genau 3 Zeilen */
 }
 .st td{height:17px;
     padding:1px 4px
@@ -180,11 +202,9 @@ input{
 .del-x{
     position:absolute;
     right:3px;
-    top:50%;
-    transform:translateY(-50%);
     color:#999;
     cursor:pointer;
-    font-size:11px;
+    font-size:15px;
     line-height:1;
     opacity:0;
     user-select:none
@@ -265,7 +285,7 @@ input{
 #chips button.close-btn:hover{
     background:#c9302c
 }
-@media screen and (max-width:500px){
+@media screen and (max-width:900px){
     body{
         padding:6px
     }
@@ -336,7 +356,7 @@ input{
         width:100% !important
     }
     .st tbody td:nth-child(4){
-        width:50% !important
+        width:100% !important
     }
     .st tbody td:nth-child(4) input{
         width:100% !important
@@ -350,36 +370,29 @@ input{
     }
     .st tbody td:nth-child(6){
         width:50% !important;
-         border-right:none
     }
     .st tbody td:nth-child(6) input{
         width:100% !important
     }
     .st tbody td:nth-child(7){
         width:50% !important;
-        border-bottom:none;
-        border-right:none;
-        background:#fafcfe;
-        padding-right:22px
     }
     .st tbody td:nth-child(7) input{
         width:100% !important
     }
     .st tbody td:nth-child(8){
-        width:100% !important;
-        border-bottom:none;
-        border-right:none;
-        background:#fafcfe;
-        padding-right:22px
+        width:50% !important;
     }
     .st tbody td:nth-child(8) input{
         width:100% !important
     }
     .st tbody td:nth-child(9){
         width:100% !important;
+        padding-right:22px
+    }
+    .st tbody td:nth-child(10){
+        width:100% !important;
         border-bottom:none;
-        border-right:none;
-        background:#fafcfe;
         padding-right:22px
     }
     .st tbody td:nth-child(9) input{
@@ -429,7 +442,7 @@ input{
 }
 
  </style>
-<title>Probenahmeprotokoll – Wasser</title>
+<title class="title">Probenahmeprotokoll – Wasser</title>
 </head>
 <body>
 <div class="np">
@@ -471,7 +484,7 @@ input{
   <tr><td>Probenahmedatum</td><td><input class="fn-dt" value=""></td></tr>
   <tr><td>Betrieb mit Eigenproduktion</td><td><input value=""></td></tr>
   <tr><td>Anlierferungsart / Sendungsverfolgung:</td><td><input value=""></td></tr>
-  <tr><td>Markt</td><td><input placeholder=""></td></tr>
+  <tr><td>Markt</td><td><input class="fn-mt" placeholder=""></td></tr>
 <tr><td>Startzeit</td><td><input value=""></td></tr>
 <tr><td>Endzeit</td><td><input value=""></td></tr>
 </table>
@@ -483,12 +496,14 @@ input{
   <tr>
     <th class="c" onclick="sortTable(0, true)" title="Nach Nummer sortieren">Nr.<span class="sort-ind"></span></th>
     <th class="c" onclick="sortTable(1, true)" title="Nach Probe sortieren">Probe<span class="sort-ind"></span></th>
-    <th onclick="sortTable(2, true)" title="Nach Probenahmestelle sortieren">Probenahme - Stelle<span class="sort-ind"></span></th>
-    <th onclick="sortTable(3, true)" title="Nach Umfang sortieren">Umfang<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(2, true)" title="Nach Probenahmestelle sortieren">Probenahme - Stelle<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(3, true)" title="Nach Umfang sortieren">Umfang<span class="sort-ind"></span></th>
     <th class="c" onclick="sortTable(4, true)" title="Nach Zweck sortieren">Zweck<span class="sort-ind"></span></th>
     <th class="c" onclick="sortTable(5, true)" title="Nach Temperatur sortieren">Temp. C<span class="sort-ind"></span></th>
-    <th class="c" onclick="sortTable(6, true)" title="Nach Zeit sortieren">Zeit<span class="sort-ind"></span></th>
-    <th onclick="sortTable(7, true)" title="Nach Beschreibung sortieren">Beschreibung der Probenahmestellen<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(6, true)" title="">Desinf.<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(7, true)" title="Nach Zeit sortieren">Zeit<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(8, true)" title="Nach Beschreibung sortieren">Beschreibung der Probenahmestellen<span class="sort-ind"></span></th>
+    <th class="c" onclick="sortTable(9, true)" title="Nach Bemerkung sortieren">Bemerkung<span class="sort-ind"></span></th>
   </tr>
 </thead>
 <tbody id="tbody">
@@ -498,12 +513,14 @@ input{
   <td><textarea placeholder="Umfang"></textarea></td>
   <td><textarea class="c" placeholder="Zweck"></textarea></td>
   <td><textarea class="c" placeholder="Temp"></textarea></td>
+  <td><textarea class="c" placeholder="Desinfektion">thermisch</textarea></td>
   <td><textarea class="c" placeholder="Zeit"></textarea></td>
-  <td><textarea class="desc" placeholder="Beschreibung..."></textarea><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>
+  <td><textarea class="desc" placeholder="Beschreibung..."></textarea></td>
+  <td><textarea class="desc" placeholder="Bemerkung..."></textarea><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>
 </tbody>
 </table>
 <span class="add-row" onclick="addRow()">+ Zeile hinzufügen</span>
-<span class="add-row" onclick="addRowPlus()">+ Beschreibung hinzufügen</span>
+<span class="add-row" onclick="addRowPlus()">+ Bemerkung hinzufügen</span>
 
 </div>
 <div id="chips"></div>
@@ -515,11 +532,31 @@ let activeInput = null;
 let savedHtml = localStorage.getItem('qs_protokoll_v2');
 let chips = document.getElementById('chips');
 let chipSets = {
-2: { sep: ' ', items: ['Hausanschluss', 'Metzgergrill Spüle', 'Aufenthaltsraum', 'Thekenbereich', 'Kutterraum', 'Kistenwäsche', 'Wareneingang', 'Zerlegung', 'Ladenvorbereitung', 'Wurstküche', 'Herren Umkleide', 'Kuttereis', 'Wurstdusche', 'Kaltwasser', 'Warmwasser', 'Mischwasser'] },
+2: { sep: ' ', items: ['Hausanschluss', 'Metzgergrill Spüle', 'Aufenthaltsraum', 'Thekenbereich', 'Kutterraum', 'Kistenwäsche', 'Wareneingang', 'Zerlegung', 'Ladenvorbereitung', 'Wurstküche', 'Herren Umkleide', 'Kuttereis', 'Wurstdusche', 'KW', 'WW', 'MW'] },
 3: { sep: ', ', items: ['Mibi n. TVO', 'LEGIONELLEN', 'Listerien, Ps. aeruginosa', 'Listeria ssp', 'List. mono'] },
 4: { sep: 'replace', items: ['A', 'B', 'C'] },
-7: { sep: ', ', items: ['Zapfhahn', 'Mischarmatur', 'Probeentnahmeventil', 'KW', 'WW', 'MW', 'Spülbecken', 'HWB', 'links', 'mitte', 'rechts', 'Rohwasser', 'Kuttereis', 'Wurstdusche'] }
+6: { sep: 'replace', items: ['flüssig', 'keine', 'thermisch'] },
+8: { sep: ', ', items: ['Zapfhahn', 'Mischarmatur', 'Probeentnahmeventil', 'KW', 'WW', 'MW', 'Spülbecken', 'HWB', 'links', 'mitte', 'rechts', 'Rohwasser', 'Kuttereis', 'Wurstdusche'] }
 };
+document.getElementById('tbody').addEventListener('input', e => {
+  if (e.target.tagName !== 'TEXTAREA') return;
+
+  const tr = e.target.closest('tr');
+  const tas = tr.querySelectorAll('textarea');
+
+  // Prüfen, ob gerade in das Temperatur-Feld (6. Spalte = Index 5) getippt wurde
+  if (tas[5] === e.target) {
+    // Nur eintragen, wenn bei Temperatur etwas steht UND das Zeit-Feld (Index 7) noch leer ist
+    if (e.target.value.trim() !== '' && tas[7].value.trim() === '') {
+      const jetzt = new Date();
+      const stunden = String(jetzt.getHours()).padStart(2, '0');
+      const minuten = String(jetzt.getMinutes()).padStart(2, '0');
+      
+      tas[7].value = `${stunden}:${minuten}`;
+      saveState(); // Speichert die neue Uhrzeit direkt mit
+    }
+  }
+});
 
 document.addEventListener('focusin', e => {
 const td = e.target.closest('#tbody td');
@@ -596,7 +633,7 @@ function importCsv() {
         } else {
           addRow();
           const tas = tb.lastElementChild.querySelectorAll('textarea');
-          const mapped = [c[0], c[1], c[2], c[3], c[4], c[5], c[7], c[8], c[9]];
+          const mapped = [c[0], c[1], c[2], c[3], c[4], c[5], c[6] || 'thermisch', c[7], c[8], c[9]];
           tas.forEach((ta, idx) => {
             ta.value = mapped[idx] || '';
           });
@@ -661,17 +698,27 @@ function exportCsv() {
       // Beschreibungszeile (Nr. + Beschreibung)
       lines.push([fmt(tas[0]), fmt(tas[1]), '', '', '', '', '', '', '', ''].join(';'));
     } else {
-      // Normale Zeile (9 HTML-Felder -> 10 CSV-Spalten)
-      const row10 = [tas[0], tas[1], tas[2], tas[3], tas[4], tas[5], '', tas[6], tas[7], tas[8]];
+      // Normale Zeile (10 HTML-Felder -> 10 CSV-Spalten)
+      const row10 = [tas[0], tas[1], tas[2], tas[3], tas[4], tas[5], tas[6], tas[7], tas[8], tas[9]];
       lines.push(row10.map(fmt).join(';'));
     }
   });
+
+const name = ['.fn-ag', '.fn-mt', '.fn-dt']
+.map(sel => {
+const el = document.querySelector(sel);
+return el ? el.value.trim() : '';
+})
+.filter(Boolean)
+.join('_') || 'Probenahmeprotokoll';
+let title = document.querySelector('.title');
+title.innerHTML = name;
 
   // 4. Download als CSV
   const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `Probenahmeprotokoll_${v(3) || 'export'}.csv`;
+    a.download = name + '.csv';
   a.click();
 }
 
@@ -679,7 +726,7 @@ function exportCsv() {
 function resizeInputs() {
 document.querySelectorAll('.st tbody tr').forEach(tr => {
 Array.from(tr.cells).forEach((td, idx) => {
-if (idx === 8) return;
+if (idx === 9) return;
 const inp = td.querySelector('textarea');
 if (inp) inp.size = Math.max(inp.value.length + 1, 2);
 });
@@ -739,7 +786,17 @@ function addRow() {
   const nums = Array.from(tb.querySelectorAll('tr td:first-child textarea')).map(i => parseInt(i.value, 10) || 0);
   const nextNum = nums.length ? Math.max(...nums) + 1 : 1;
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td class="c"><textarea class="c">${nextNum}</textarea></td><td class="c"><textarea placeholder="Probe" class="c"></textarea></td><td><textarea placeholder="Stelle"></textarea></td><td><textarea placeholder="Umfang"></textarea></td><td><textarea class="c" placeholder="Zweck"></textarea></td><td><textarea class="c" placeholder="Temp"></textarea></td><td><textarea class="c" placeholder="Zeit"></textarea></td><td><textarea class="desc" placeholder="Beschreibung..."></textarea><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td></td>`;
+  tr.innerHTML = `  <td class="c"><textarea class="c" value="">${nextNum}</textarea></td>
+  <td class="c"><textarea placeholder="Probe" class="c" value=""></textarea></td>
+  <td><textarea placeholder="Stelle"></textarea></td>
+  <td><textarea placeholder="Umfang"></textarea></td>
+  <td><textarea class="c" placeholder="Zweck"></textarea></td>
+  <td><textarea class="c" placeholder="Temp"></textarea></td>
+  <td><textarea class="c" placeholder="Desinf.">thermisch</textarea></td>
+  <td><textarea class="c" placeholder="Zeit"></textarea></td>
+  <td><textarea class="desc" placeholder="Beschreibung..."></textarea></td>
+  <td><textarea class="desc" placeholder="Bemerkung..."></textarea><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>
+`;
   tb.appendChild(tr);
   saveState();
 }
@@ -748,7 +805,7 @@ function addRowPlus() {
   const nums = Array.from(tb.querySelectorAll('tr td:first-child textarea')).map(i => parseInt(i.value, 10) || 0);
   const nextNum = nums.length ? Math.max(...nums) + 1 : 1;
   const tr = document.createElement('tr');
-  tr.innerHTML = `<td class="c"><textarea class="c"></textarea></td><td colspan="8" style="position:relative; background:#fafcfe;"><textarea rows="2" style="width:100%;" placeholder="Bemerkung"></textarea><span class="del-x" onclick="delRow(this)" title="Zeile löschen">×</span></td>`;
+  tr.innerHTML = `<td class="c"><textarea class="c"></textarea></td><td colspan="8" style="position:relative; background:#fafcfe;"><textarea rows="2" style="width:100%;" placeholder="Bemerkung"></textarea></td>`;
   tb.appendChild(tr);
   saveState();
 }
@@ -817,13 +874,15 @@ positionChips(td);
 
 function saveForm() {
 syncAttributes();
-const name = ['.fn-ag', '.fn-ad', '.fn-dt']
+const name = ['.fn-ag', '.fn-mt', '.fn-dt']
 .map(sel => {
 const el = document.querySelector(sel);
 return el ? el.value.trim() : '';
 })
 .filter(Boolean)
 .join('_') || 'Probenahmeprotokoll';
+let title = document.querySelector('.title');
+title.innerHTML = name;
 const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], {type: 'text/html;charset=utf-8'});
 const a = document.createElement('a');
 a.href = URL.createObjectURL(blob);
